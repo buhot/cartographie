@@ -10,7 +10,7 @@
     "Brickognize": { "type": "reconnaissance LEGO", "cout": "gratuit (à vérifier)", "quota": null }
   },
   "projets": [
-    { "nom": "Assiette", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "http://localhost:8000 (en local)", "depot": "https://github.com/buhot/assiette" },
+    { "nom": "Assiette", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/assiette", "depot": "https://github.com/buhot/assiette" },
     { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/scene-de-menage", "depot": "https://github.com/buhot/Scene-de-menage" },
     { "nom": "Stock foyer", "statut": "à compléter", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Bibliothèque BD", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
