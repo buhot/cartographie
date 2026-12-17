@@ -3,73 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartographie</title>
+<title>Cartographie applicative</title>
 <style>
-body{margin:0;padding:14px;font:15px/1.45 -apple-system,system-ui,sans-serif;background:#fff;color:#1f1f1f;max-width:680px;margin-inline:auto}
-h1{font-size:21px;font-weight:500;margin:2px 0}
-h2{font-size:16px;font-weight:500;margin:20px 0 8px}
-.sub{color:#6b6b6b;font-size:13px;margin:0 0 10px}
-.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0}
-.free{background:#e3f1d6;color:#27500a}.paid{background:#faeed9;color:#633806}.full{background:#f7dada;color:#791f1f}
-.proj{background:#eeedfe;color:#3c3489}.infra{background:#e6f1fb;color:#0c447c}.unk{background:#ececea;color:#444}
-.card{background:#f6f6f4;border:.5px solid #d6d6d2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.row{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:4px;margin-bottom:6px}
-.arr{text-align:center;color:#6b6b6b}
-.muted{color:#6b6b6b;font-size:13px}
-a{color:inherit}
-@media (prefers-color-scheme: dark){body{background:#1c1c1b;color:#f0f0ee}.card{background:#262624;border-color:#3c3c3a}.sub,.muted{color:#a0a09c}}
+body{margin:0;padding:12px;font:14px/1.4 -apple-system,system-ui,sans-serif;background:#fff;color:#1f1f1f}
+h1{font-size:20px;font-weight:500;margin:4px 0}
+.sub{color:#6b6b6b;font-size:12px;margin:0 0 8px}
+svg{width:100%;height:auto;display:block}
+text{font-size:12px;fill:#1f1f1f}
+.small{font-size:10px;fill:#6b6b6b}
+.proj rect{fill:#eeedfe;stroke:#7f77dd;stroke-width:.8}
+.libre rect{fill:#e3f1d6;stroke:#639922;stroke-width:.8}
+.paid rect{fill:#faeed9;stroke:#ba7517;stroke-width:.8}
+.edge{fill:none;stroke:#8a8a86;stroke-width:1.2}
+.dash{stroke-dasharray:4 3}
+@media (prefers-color-scheme: dark){
+  body{background:#1c1c1b;color:#f0f0ee}
+  text{fill:#f0f0ee}.small{fill:#a0a09c}
+  .proj rect{fill:#26215c;stroke:#7f77dd}
+  .libre rect{fill:#173404;stroke:#639922}
+  .paid rect{fill:#412402;stroke:#ba7517}
+  .edge{stroke:#9a9a96}
+}
 </style>
 </head>
 <body>
 <h1>Cartographie applicative</h1>
-<p class="sub" id="maj"></p>
-<h2>Quotas</h2>
-<div id="quotas"></div>
-<h2>Qui est lié à quoi</h2>
-<div id="liens"></div>
-<h2>Projets, coûts et adresses</h2>
-<div id="projets"></div>
-<h2>Services et coûts</h2>
-<div id="services"></div>
+<p class="sub" id="maj">Chargement…</p>
+<svg id="g" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg"></svg>
+<p class="sub">Gauche : projets. Droite : services et outils. Flèche pleine : lien confirmé. Pointillés : outil lié, cible à confirmer. Vert : gratuit. Ambre : payant.</p>
 <script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, parent) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (parent) parent.appendChild(n); return n; };
+const txt = (parent, x, y, s, cls) => { const t = el('text', {x: x, y: y, class: cls || ''}, parent); t.textContent = s; return t; };
+
 fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?');
+  const svg = document.getElementById('g');
   const projets = d.projets || [];
   const services = d.services || {};
-  const quotas = Object.entries(services).filter(([,s]) => s.quota != null).map(([nom, s]) => {
-    const n = projets.filter(p => p.base === nom || p.hebergement === nom).length;
-    const cls = n >= s.quota ? 'full' : 'free';
-    const txt = n >= s.quota ? 'plein' : (s.quota - n) + ' libre(s)';
-    return `<div class="card"><b>${e(nom)}</b> : ${n} / ${s.quota} <span class="pill ${cls}">${txt}</span><div class="muted">Au-delà : ${e(s.payant || '')}</div></div>`;
+  const names = Object.keys(services);
+  const NH = 38, GAP = 10, TOP = 20, PX = 20, PW = 230, SX = 430, SW = 230;
+  const rows = Math.max(projets.length, names.length, 1);
+  svg.setAttribute('viewBox', '0 0 680 ' + (TOP * 2 + rows * (NH + GAP)));
+
+  const defs = el('defs', {}, svg);
+  const mk = el('marker', {id: 'ar', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto'}, defs);
+  el('path', {d: 'M0,0 L8,4 L0,8 z', fill: '#8a8a86'}, mk);
+
+  const pos = {};
+  names.forEach((nom, i) => {
+    const s = services[nom];
+    const y = TOP + i * (NH + GAP);
+    pos[nom] = {x: SX, y: y + NH / 2};
+    const cls = (s.cout && !/gratuit/i.test(s.cout)) ? 'paid' : 'libre';
+    const g = el('g', {class: cls}, svg);
+    el('rect', {x: SX, y: y, width: SW, height: NH, rx: 8}, g);
+    txt(g, SX + 10, y + 16, nom);
+    const sub = [s.type, s.quota != null ? 'quota ' + s.quota : '', s.cout || s.gratuit || ''].filter(Boolean).join(' · ');
+    txt(g, SX + 10, y + 30, sub, 'small');
   });
-  document.getElementById('quotas').innerHTML = quotas.join('') || '<div class="muted">Aucun quota suivi.</div>';
-  const liens = [];
-  projets.forEach(p => {
-    if (p.hebergement) liens.push([p.nom, p.hebergement, 'hébergement']);
-    if (p.base) liens.push([p.nom, p.base, 'base de données']);
-    (p.outils || []).forEach(o => liens.push([p.nom, o, 'outil']));
+
+  const manquants = new Set();
+  const compte = {};
+  projets.forEach((p, i) => {
+    const y = TOP + i * (NH + GAP);
+    const yc = y + NH / 2;
+    const g = el('g', {class: 'proj'}, svg);
+    el('rect', {x: PX, y: y, width: PW, height: NH, rx: 8}, g);
+    txt(g, PX + 10, y + 16, p.nom || '?');
+    txt(g, PX + 10, y + 30, (p.statut || '') + (p.adresse ? ' · ' + p.adresse : ''), 'small');
+
+    const cibles = [];
+    if (p.hebergement) cibles.push([p.hebergement, false]);
+    if (p.base) cibles.push([p.base, false]);
+    (p.outils || []).forEach(o => cibles.push([o, true]));
+    cibles.forEach(([t, dash]) => {
+      compte[t] = (compte[t] || 0) + 1;
+      const q = pos[t];
+      if (!q) { manquants.add(t); return; }
+      el('path', {
+        d: 'M' + (PX + PW) + ',' + yc + ' C' + (PX + PW + 90) + ',' + yc + ' ' + (q.x - 90) + ',' + q.y + ' ' + (q.x - 2) + ',' + q.y,
+        class: 'edge' + (dash ? ' dash' : ''),
+        'marker-end': 'url(#ar)'
+      }, svg);
+    });
   });
-  document.getElementById('liens').innerHTML = liens.map(([a, b, t]) =>
-    `<div class="row"><div><span class="pill proj">${e(a)}</span></div><div class="arr">→</div><div><span class="pill infra">${e(b)}</span> <span class="muted">${e(t)}</span></div></div>`
-  ).join('') || '<div class="muted">Aucun lien.</div>';
-  document.getElementById('projets').innerHTML = projets.map(p => `
-    <div class="card">
-      <div><b>${e(p.nom)}</b> <span class="pill unk">${e(p.statut)}</span></div>
-      <div class="muted">Hébergement : ${e(p.hebergement) || '?'} · Base : ${e(p.base) || '?'}</div>
-      <div class="muted">Adresse : ${e(p.adresse) || 'à compléter'}</div>
-      ${p.depot ? `<div class="muted">Code : <a href="${e(p.depot)}">${e(p.depot)}</a></div>` : ''}
-    </div>`).join('') || '<div class="muted">Aucun projet.</div>';
-  document.getElementById('services').innerHTML = Object.entries(services).map(([nom, s]) => {
-    const cls = s.cout && /gratuit/i.test(s.cout) ? 'free' : (s.cout ? 'paid' : 'free');
-    return `<div class="card"><b>${e(nom)}</b> <span class="muted">${e(s.type || '')}</span><div>
-      ${s.gratuit ? `<span class="pill free">${e(s.gratuit)}</span>` : ''}
-      ${s.payant ? `<span class="pill paid">${e(s.payant)}</span>` : ''}
-      ${s.cout ? `<span class="pill ${cls}">${e(s.cout)}</span>` : ''}
-    </div></div>`;
-  }).join('');
+
+  const quotas = names.filter(n => services[n].quota != null).map(n => n + ' : ' + (compte[n] || 0) + '/' + services[n].quota);
+  let statut = 'Mise à jour : ' + (d.maj || '?');
+  if (quotas.length) statut += ' · Quotas : ' + quotas.join(', ');
+  if (manquants.size) statut += ' · Non listés dans les services : ' + [...manquants].join(', ');
+  document.getElementById('maj').textContent = statut;
 }).catch(() => {
-  document.body.insertAdjacentHTML('beforeend', '<p class="muted">Impossible de lire data.json.</p>');
+  document.getElementById('maj').textContent = 'Impossible de lire data.json.';
 });
 </script>
 </body>
