@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographie</title>
+<style>
+body{margin:0;padding:14px;font:15px/1.45 -apple-system,system-ui,sans-serif;background:#fff;color:#1f1f1f;max-width:680px;margin-inline:auto}
+h1{font-size:21px;font-weight:500;margin:2px 0}
+h2{font-size:16px;font-weight:500;margin:20px 0 8px}
+.sub{color:#6b6b6b;font-size:13px;margin:0 0 10px}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0}
+.free{background:#e3f1d6;color:#27500a}.paid{background:#faeed9;color:#633806}.full{background:#f7dada;color:#791f1f}
+.proj{background:#eeedfe;color:#3c3489}.infra{background:#e6f1fb;color:#0c447c}.unk{background:#ececea;color:#444}
+.card{background:#f6f6f4;border:.5px solid #d6d6d2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:4px;margin-bottom:6px}
+.arr{text-align:center;color:#6b6b6b}
+.muted{color:#6b6b6b;font-size:13px}
+a{color:inherit}
+@media (prefers-color-scheme: dark){body{background:#1c1c1b;color:#f0f0ee}.card{background:#262624;border-color:#3c3c3a}.sub,.muted{color:#a0a09c}}
+</style>
+</head>
+<body>
+<h1>Cartographie applicative</h1>
+<p class="sub" id="maj"></p>
+<h2>Quotas</h2>
+<div id="quotas"></div>
+<h2>Qui est lié à quoi</h2>
+<div id="liens"></div>
+<h2>Projets, coûts et adresses</h2>
+<div id="projets"></div>
+<h2>Services et coûts</h2>
+<div id="services"></div>
+<script>
+fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?');
+  const projets = d.projets || [];
+  const services = d.services || {};
+  const quotas = Object.entries(services).filter(([,s]) => s.quota != null).map(([nom, s]) => {
+    const n = projets.filter(p => p.base === nom || p.hebergement === nom).length;
+    const cls = n >= s.quota ? 'full' : 'free';
+    const txt = n >= s.quota ? 'plein' : (s.quota - n) + ' libre(s)';
+    return `<div class="card"><b>${e(nom)}</b> : ${n} / ${s.quota} <span class="pill ${cls}">${txt}</span><div class="muted">Au-delà : ${e(s.payant || '')}</div></div>`;
+  });
+  document.getElementById('quotas').innerHTML = quotas.join('') || '<div class="muted">Aucun quota suivi.</div>';
+  const liens = [];
+  projets.forEach(p => {
+    if (p.hebergement) liens.push([p.nom, p.hebergement, 'hébergement']);
+    if (p.base) liens.push([p.nom, p.base, 'base de données']);
+    (p.outils || []).forEach(o => liens.push([p.nom, o, 'outil']));
+  });
+  document.getElementById('liens').innerHTML = liens.map(([a, b, t]) =>
+    `<div class="row"><div><span class="pill proj">${e(a)}</span></div><div class="arr">→</div><div><span class="pill infra">${e(b)}</span> <span class="muted">${e(t)}</span></div></div>`
+  ).join('') || '<div class="muted">Aucun lien.</div>';
+  document.getElementById('projets').innerHTML = projets.map(p => `
+    <div class="card">
+      <div><b>${e(p.nom)}</b> <span class="pill unk">${e(p.statut)}</span></div>
+      <div class="muted">Hébergement : ${e(p.hebergement) || '?'} · Base : ${e(p.base) || '?'}</div>
+      <div class="muted">Adresse : ${e(p.adresse) || 'à compléter'}</div>
+      ${p.depot ? `<div class="muted">Code : <a href="${e(p.depot)}">${e(p.depot)}</a></div>` : ''}
+    </div>`).join('') || '<div class="muted">Aucun projet.</div>';
+  document.getElementById('services').innerHTML = Object.entries(services).map(([nom, s]) => {
+    const cls = s.cout && /gratuit/i.test(s.cout) ? 'free' : (s.cout ? 'paid' : 'free');
+    return `<div class="card"><b>${e(nom)}</b> <span class="muted">${e(s.type || '')}</span><div>
+      ${s.gratuit ? `<span class="pill free">${e(s.gratuit)}</span>` : ''}
+      ${s.payant ? `<span class="pill paid">${e(s.payant)}</span>` : ''}
+      ${s.cout ? `<span class="pill ${cls}">${e(s.cout)}</span>` : ''}
+    </div></div>`;
+  }).join('');
+}).catch(() => {
+  document.body.insertAdjacentHTML('beforeend', '<p class="muted">Impossible de lire data.json.</p>');
+});
+</script>
+</body>
+</html>
