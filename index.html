@@ -70,7 +70,7 @@ fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
     const g = el('g', {class: 'proj'}, svg);
     el('rect', {x: PX, y: y, width: PW, height: NH, rx: 8}, g);
     txt(g, PX + 10, y + 16, p.nom || '?');
-    txt(g, PX + 10, y + 30, (p.statut || '') + (p.adresse ? ' · ' + p.adresse : ''), 'small');
+    txt(g, PX + 10, y + 30, [p.statut, p.role, p.adresse].filter(Boolean).join(' · '), 'small');
 
     const cibles = [];
     if (p.hebergement) cibles.push([p.hebergement, false]);
