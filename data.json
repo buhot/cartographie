@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21",
+  "maj": "2026-12-22",
   "services": {
     "Supabase": { "type": "base de données", "gratuit": "2 projets actifs", "payant": "25 $/mois dès le 3e projet actif", "quota": 2 },
     "Cloudflare": { "type": "hébergement", "gratuit": "100 000 requêtes/jour", "payant": "5 $/mois par compte", "quota": null },
@@ -18,6 +18,7 @@
     { "nom": "Bibliothèque BD", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Brickognize", "Rubrickable", "Gemini"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Domotique compteur (maison)", "statut": "en service", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
-    { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" }
+    { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
+    { "nom": "Niveau du puits", "statut": "en conception : niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" }
   ]
 }
