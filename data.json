@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-17",
+  "maj": "2026-12-21",
   "services": {
     "Supabase": { "type": "base de données", "gratuit": "2 projets actifs", "payant": "25 $/mois dès le 3e projet actif", "quota": 2 },
     "Cloudflare": { "type": "hébergement", "gratuit": "100 000 requêtes/jour", "payant": "5 $/mois par compte", "quota": null },
@@ -7,13 +7,17 @@
     "Claude Haiku": { "type": "IA", "cout": "5 €/mois", "quota": null },
     "Gemini": { "type": "IA", "cout": "gratuit", "quota": null },
     "Rubrickable": { "type": "outil", "cout": "gratuit", "quota": null },
-    "Brickognize": { "type": "reconnaissance LEGO", "cout": "gratuit (à vérifier)", "quota": null }
+    "Brickognize": { "type": "reconnaissance LEGO", "cout": "gratuit (à vérifier)", "quota": null },
+    "Raspberry Pi": { "type": "serveur à la maison", "gratuit": "matériel déjà en service", "quota": null },
+    "Cloudflare D1": { "type": "base de données", "gratuit": "100 000 écritures/jour", "payant": "5 $/mois par compte (à vérifier)", "quota": null }
   },
   "projets": [
     { "nom": "Assiette", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/assiette", "depot": "https://github.com/buhot/assiette" },
     { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/scene-de-menage", "depot": "https://github.com/buhot/Scene-de-menage" },
     { "nom": "Stock foyer", "statut": "à compléter", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Bibliothèque BD", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Brickognize", "Rubrickable", "Gemini"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" }
+    { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Brickognize", "Rubrickable", "Gemini"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
+    { "nom": "Domotique compteur (maison)", "statut": "en service", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
+    { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" }
   ]
 }
