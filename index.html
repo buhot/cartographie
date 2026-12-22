@@ -5,97 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartographie applicative</title>
 <style>
-body{margin:0;padding:12px;font:14px/1.4 -apple-system,system-ui,sans-serif;background:#fff;color:#1f1f1f}
-h1{font-size:20px;font-weight:500;margin:4px 0}
-.sub{color:#6b6b6b;font-size:12px;margin:0 0 8px}
+:root{--bg:#fff;--fg:#1f1f1f;--mut:#5e5e5e;--line:#d6d6d2}
+body{margin:0 auto;padding:12px;max-width:560px;font:15px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:21px;font-weight:600;margin:4px 0}
+h2{font-size:17px;font-weight:600;margin:20px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 svg{width:100%;height:auto;display:block}
-text{font-size:12px;fill:#1f1f1f}
-.small{font-size:10px;fill:#6b6b6b}
-.proj rect{fill:#eeedfe;stroke:#7f77dd;stroke-width:.8}
-.libre rect{fill:#e3f1d6;stroke:#639922;stroke-width:.8}
-.paid rect{fill:#faeed9;stroke:#ba7517;stroke-width:.8}
-.edge{fill:none;stroke:#8a8a86;stroke-width:1.2}
-.dash{stroke-dasharray:4 3}
-@media (prefers-color-scheme: dark){
-  body{background:#1c1c1b;color:#f0f0ee}
-  text{fill:#f0f0ee}.small{fill:#a0a09c}
-  .proj rect{fill:#26215c;stroke:#7f77dd}
-  .libre rect{fill:#173404;stroke:#639922}
-  .paid rect{fill:#412402;stroke:#ba7517}
-  .edge{stroke:#9a9a96}
+svg text{font-size:12px;fill:var(--fg)}
+svg .b{font-size:14px;font-weight:600}
+.violet rect{fill:#eeedfe;stroke:#534ab7}.violet text{fill:#3c3489}
+.bleu rect{fill:#e6f1fb;stroke:#185fa5}.bleu text{fill:#0c447c}
+.vert rect{fill:#eaf3de;stroke:#3b6d11}.vert text{fill:#27500a}
+.corail rect{fill:#faece7;stroke:#993c1d}.corail text{fill:#712b13}
+.ambre rect{fill:#faeeda;stroke:#854f0b}.ambre text{fill:#633806}
+.gris rect{fill:#efefef;stroke:#5e5e5e}.gris text{fill:#444}
+.p{border-top:1px solid var(--line);padding:9px 0}
+.p b{font-weight:600}
+.p div{overflow-wrap:anywhere}
+.p a{color:inherit}
+@media (prefers-color-scheme:dark){
+:root{--bg:#1c1c1b;--fg:#f0f0ee;--mut:#b3b3b3;--line:#3c3c3a}
+.violet rect{fill:#3c3489;stroke:#afa9ec}.violet text{fill:#eeedfe}
+.bleu rect{fill:#0c447c;stroke:#85b7eb}.bleu text{fill:#e6f1fb}
+.vert rect{fill:#27500a;stroke:#97c459}.vert text{fill:#eaf3de}
+.corail rect{fill:#712b13;stroke:#f0997b}.corail text{fill:#faece7}
+.ambre rect{fill:#633806;stroke:#ef9f27}.ambre text{fill:#faeeda}
+.gris rect{fill:#444;stroke:#b3b3b3}.gris text{fill:#efefef}
 }
 </style>
 </head>
 <body>
 <h1>Cartographie applicative</h1>
 <p class="sub" id="maj">Chargement…</p>
-<svg id="g" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg"></svg>
-<p class="sub">Gauche : projets. Droite : services et outils. Flèche pleine : lien confirmé. Pointillés : outil lié, cible à confirmer. Vert : gratuit. Ambre : payant.</p>
+<svg id="g" viewBox="0 0 380 600" role="img" aria-label="Projets reliés par des flèches à leurs services" xmlns="http://www.w3.org/2000/svg"></svg>
+<h2>Adresses</h2>
+<div id="adr"></div>
 <script>
 const NS = 'http://www.w3.org/2000/svg';
-const el = (t, a, parent) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (parent) parent.appendChild(n); return n; };
-const txt = (parent, x, y, s, cls) => { const t = el('text', {x: x, y: y, class: cls || ''}, parent); t.textContent = s; return t; };
+const FAMILLES = {
+  'Hébergeurs': ['bleu', '#378add'],
+  'Bases et stockage': ['vert', '#639922'],
+  'IA': ['corail', '#d85a30'],
+  'Outils LEGO': ['ambre', '#ba7517'],
+  'Autres': ['gris', '#878787']
+};
+const svg = document.getElementById('g');
+const el = (t, a, p, s) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (s) n.textContent = s; p.appendChild(n); return n; };
+const liste = v => Array.isArray(v) ? v : v ? [v] : [];
+const web = u => /^https?:\/\//.test(u || '');
+const court = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 
-fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  const svg = document.getElementById('g');
-  const projets = d.projets || [];
-  const services = d.services || {};
-  const names = Object.keys(services);
-  const NH = 38, GAP = 10, TOP = 20, PX = 20, PW = 230, SX = 430, SW = 230;
-  const rows = Math.max(projets.length, names.length, 1);
-  svg.setAttribute('viewBox', '0 0 680 ' + (TOP * 2 + rows * (NH + GAP)));
+// Famille d'un service qui n'en indique pas
+function famille(s) {
+  if (FAMILLES[s.famille]) return s.famille;
+  const t = (s.type || '').toLowerCase();
+  if (/héberg|serveur|code/.test(t)) return 'Hébergeurs';
+  if (/base|stock/.test(t)) return 'Bases et stockage';
+  if (/^ia$/.test(t)) return 'IA';
+  if (/lego/.test(t)) return 'Outils LEGO';
+  return 'Autres';
+}
 
-  const defs = el('defs', {}, svg);
-  const mk = el('marker', {id: 'ar', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto'}, defs);
-  el('path', {d: 'M0,0 L8,4 L0,8 z', fill: '#8a8a86'}, mk);
+// Adresse sur une ou deux lignes
+function couper(u) {
+  const s = u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  if (s.length <= 25) return [s];
+  const i = s.indexOf('/') > 0 ? s.indexOf('/') : s.indexOf('.');
+  return [court(s.slice(0, i + 1), 26), court(s.slice(i + 1), 26)];
+}
+
+function boite(cls, x, y, w, h, url, lignes) {
+  const p = web(url) ? el('a', { href: url }, svg) : svg;
+  const g = el('g', { class: cls }, p);
+  el('rect', { x: x, y: y, width: w, height: h, rx: 3 }, g);
+  const pas = 16, y0 = y + h / 2 - (lignes.length - 1) * pas / 2;
+  lignes.forEach((t, i) => el('text', { class: i ? '' : 'b', x: x + w / 2, y: y0 + i * pas, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, t));
+}
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  const projets = d.projets || [], services = Object.assign({}, d.services);
+  const cibles = p => [...new Set([...liste(p.hebergement), ...liste(p.base), ...liste(p.stockage), ...liste(p.outils)])];
+  const compte = {};
+  projets.forEach(p => cibles(p).forEach(c => { compte[c] = (compte[c] || 0) + 1; if (!services[c]) services[c] = { info: 'à décrire' }; }));
+
+  const defs = el('defs', {}, svg), fleches = el('g', {}, svg);
+  const noms = Object.keys(services);
+  const groupes = Object.keys(FAMILLES).map(f => [f, noms.filter(n => famille(services[n]) === f)]).filter(g => g[1].length);
+  const PH = 76;
+  const HS = groupes.reduce((h, g) => h + 28 + g[1].length * 50, 8), HP = 16 + projets.length * (PH + 12);
+  const H = Math.max(HS, HP), marge = (H - HS) / Math.max(groupes.length, 1);
 
   const pos = {};
-  names.forEach((nom, i) => {
-    const s = services[nom];
-    const y = TOP + i * (NH + GAP);
-    pos[nom] = {x: SX, y: y + NH / 2};
-    const cls = (s.cout && !/gratuit/i.test(s.cout)) ? 'paid' : 'libre';
-    const g = el('g', {class: cls}, svg);
-    el('rect', {x: SX, y: y, width: SW, height: NH, rx: 8}, g);
-    txt(g, SX + 10, y + 16, nom);
-    const sub = [s.type, s.quota != null ? 'quota ' + s.quota : '', s.cout || s.gratuit || ''].filter(Boolean).join(' · ');
-    txt(g, SX + 10, y + 30, sub, 'small');
+  let y = 8;
+  groupes.forEach(([f, ns], k) => {
+    const [cls, col] = FAMILLES[f];
+    const m = el('marker', { id: 'm' + k, viewBox: '0 0 8 8', markerWidth: 7, markerHeight: 7, markerUnits: 'userSpaceOnUse', refX: 7, refY: 4, orient: 'auto' }, defs);
+    el('path', { d: 'M0,0 L8,4 L0,8 z', fill: col }, m);
+    el('text', { class: 'b', x: 244, y: y + 13 }, svg, f);
+    y += 20;
+    ns.forEach(n => {
+      const s = services[n], c = compte[n] || 0;
+      const info = s.quota != null ? c + ' sur ' + s.quota + (c >= s.quota ? ', plein' : '') : s.info || s.cout || '';
+      boite(cls, 244, y, 128, 42, s.url, [court(n, 16), court(info, 19)].filter(Boolean));
+      pos[n] = { y: y, col: col, m: 'm' + k, i: 0 };
+      y += 50;
+    });
+    y += 8 + marge;
   });
 
-  const manquants = new Set();
-  const compte = {};
-  projets.forEach((p, i) => {
-    const y = TOP + i * (NH + GAP);
-    const yc = y + NH / 2;
-    const g = el('g', {class: 'proj'}, svg);
-    el('rect', {x: PX, y: y, width: PW, height: NH, rx: 8}, g);
-    txt(g, PX + 10, y + 16, p.nom || '?');
-    txt(g, PX + 10, y + 30, (p.statut || '') + (p.adresse ? ' · ' + p.adresse : ''), 'small');
-
-    const cibles = [];
-    if (p.hebergement) cibles.push([p.hebergement, false]);
-    if (p.base) cibles.push([p.base, false]);
-    (p.outils || []).forEach(o => cibles.push([o, true]));
-    cibles.forEach(([t, dash]) => {
-      compte[t] = (compte[t] || 0) + 1;
-      const q = pos[t];
-      if (!q) { manquants.add(t); return; }
-      el('path', {
-        d: 'M' + (PX + PW) + ',' + yc + ' C' + (PX + PW + 90) + ',' + yc + ' ' + (q.x - 90) + ',' + q.y + ' ' + (q.x - 2) + ',' + q.y,
-        class: 'edge' + (dash ? ' dash' : ''),
-        'marker-end': 'url(#ar)'
-      }, svg);
+  const pas = (H - 16 - PH) / Math.max(projets.length - 1, 1);
+  projets.forEach((p, k) => {
+    const py = 8 + k * pas;
+    const m = (p.nom || '?').match(/^(.*?)\s*\((.*)\)$/);
+    const lignes = [court(m ? m[1] : p.nom || '?', 21)];
+    if (m) lignes.push(court(m[2], 26));
+    if (p.adresse) lignes.push(...couper(p.adresse));
+    if (p.note || !p.adresse) lignes.push(court(p.note || 'adresse à compléter', 26));
+    boite('violet', 8, py, 178, PH, p.adresse, lignes);
+    const cs = cibles(p).sort((a, b) => pos[a].y - pos[b].y);
+    cs.forEach((c, i) => {
+      const q = pos[c]; q.i++;
+      const y1 = py + PH * (i + 1) / (cs.length + 1), y2 = q.y + 42 * q.i / (compte[c] + 1);
+      el('path', { d: 'M187 ' + y1 + ' C214 ' + y1 + ' 212 ' + y2 + ' 242 ' + y2, fill: 'none', stroke: q.col, 'stroke-width': 1.5, 'marker-end': 'url(#' + q.m + ')' }, fleches);
     });
   });
+  svg.setAttribute('viewBox', '0 0 380 ' + (H + 4));
 
-  const quotas = names.filter(n => services[n].quota != null).map(n => n + ' : ' + (compte[n] || 0) + '/' + services[n].quota);
-  let statut = 'Mise à jour : ' + (d.maj || '?');
-  if (quotas.length) statut += ' · Quotas : ' + quotas.join(', ');
-  if (manquants.size) statut += ' · Non listés dans les services : ' + [...manquants].join(', ');
-  document.getElementById('maj').textContent = statut;
-}).catch(() => {
-  document.getElementById('maj').textContent = 'Impossible de lire data.json.';
-});
+  const adr = document.getElementById('adr');
+  projets.forEach(p => {
+    const b = adr.appendChild(document.createElement('div')); b.className = 'p';
+    b.appendChild(document.createElement('b')).textContent = p.nom || '?';
+    const ligne = (titre, u, vide) => {
+      const l = b.appendChild(document.createElement('div')); l.append(titre + ' : ');
+      if (web(u)) { const a = l.appendChild(document.createElement('a')); a.href = u; a.textContent = u; } else l.append(u || vide);
+    };
+    ligne('Appli', p.adresse, p.note || 'à compléter');
+    ligne('Code', p.depot, 'à compléter');
+    ligne('Statut', p.statut, 'à compléter');
+  });
+  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + projets.length + ' projets. Touche une case pour ouvrir son adresse.';
+}).catch(() => { document.getElementById('maj').textContent = 'Impossible de lire data.json.'; });
 </script>
 </body>
 </html>
