@@ -19,6 +19,6 @@
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Brickognize", "Rubrickable", "Gemini"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Domotique compteur (maison)", "statut": "en service", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
     { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
-    { "nom": "Appli revente mangas", "role": "stock, ventes et marges", "statut": "en conception", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" }
+    { "nom": "Appli revente mangas", "role": "collection, budget et revente", "statut": "en conception", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" }
   ]
 }
