@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-24",
+  "maj": "2026-12-25",
   "services": {
     "GitHub Pages": { "famille": "Hébergeurs", "info": "gratuit", "quota": null, "url": "https://github.com/buhot" },
     "Raspberry Pi": { "famille": "Hébergeurs", "info": "serveur et base", "quota": null, "url": "" },
@@ -10,6 +10,7 @@
     "Supabase": { "famille": "Bases et stockage", "info": "base", "gratuit": "2 projets actifs", "payant": "25 $/mois dès le 3e projet actif", "quota": 2, "url": "https://supabase.com/dashboard" },
     "Neon": { "famille": "Bases et stockage", "info": "base, gratuit", "gratuit": "1 Go et 100 h de calcul/mois", "payant": "à l'usage (offre Launch)", "quota": null, "url": "https://console.neon.tech" },
     "Claude Haiku": { "famille": "IA", "info": "payant, 5 €/mois", "payant": "5 €/mois", "quota": null, "url": "https://platform.claude.com" },
+    "Claude Opus": { "famille": "IA", "info": "payant, à l'usage", "payant": "5 à 10 centimes par ticket lu (estimation)", "quota": null, "url": "https://platform.claude.com" },
     "Gemini": { "famille": "IA", "info": "gratuit", "quota": null, "url": "https://aistudio.google.com" },
     "Brickognize": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://brickognize.com" },
     "Rebrickable": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://rebrickable.com" },
@@ -22,7 +23,7 @@
     { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "note": "adresse privée", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
     { "nom": "Rubriques (Bibliothèque BD)", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "stockage": "Cloudflare R2", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku", "Gemini", "Brickognize", "Rebrickable"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Stock foyer", "statut": "en service, lecture des tickets de caisse en cours", "hebergement": "Vercel", "base": "Neon", "outils": ["Open Food Facts"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
+    { "nom": "Stock foyer", "statut": "en service, avec lecture des tickets de caisse ; relève des tickets par e-mail en préparation", "hebergement": "Vercel", "base": "Neon", "outils": ["Claude Opus", "Open Food Facts"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
     { "nom": "Rubriques Manga", "statut": "en conception", "note": "collection et revente", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Appli petits travaux", "statut": "en conception", "note": "demandes et interventions", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Niveau du puits", "statut": "en conception", "note": "niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
