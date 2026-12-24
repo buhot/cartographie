@@ -14,7 +14,8 @@
     "Gemini": { "famille": "IA", "info": "gratuit", "quota": null, "url": "https://aistudio.google.com" },
     "Brickognize": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://brickognize.com" },
     "Rebrickable": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://rebrickable.com" },
-    "Open Food Facts": { "famille": "Autres", "info": "gratuit", "quota": null, "url": "https://fr.openfoodfacts.org" }
+    "Open Food Facts": { "famille": "Autres", "info": "gratuit", "quota": null, "url": "https://fr.openfoodfacts.org" },
+    "Gmail": { "famille": "Autres", "info": "tickets par e-mail", "quota": null, "url": "https://mail.google.com" }
   },
   "projets": [
     { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub Pages", "base": "", "outils": [], "adresse": "https://buhot.github.io/Scene-de-menage/", "depot": "https://github.com/buhot/Scene-de-menage" },
@@ -23,7 +24,7 @@
     { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "note": "adresse privée", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
     { "nom": "Rubriques (Bibliothèque BD)", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "stockage": "Cloudflare R2", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku", "Gemini", "Brickognize", "Rebrickable"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Stock foyer", "statut": "en service, avec lecture des tickets de caisse ; relève des tickets par e-mail en préparation", "hebergement": "Vercel", "base": "Neon", "outils": ["Claude Opus", "Open Food Facts"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
+    { "nom": "Stock foyer", "statut": "en service, avec lecture des tickets de caisse (photo, PDF, e-mail)", "hebergement": "Vercel", "base": "Neon", "outils": ["Claude Opus", "Open Food Facts", "Gmail"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
     { "nom": "Rubriques Manga", "statut": "en conception", "note": "collection et revente", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Appli petits travaux", "statut": "en conception", "note": "demandes et interventions", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Niveau du puits", "statut": "en conception", "note": "niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
