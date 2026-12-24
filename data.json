@@ -22,6 +22,10 @@
     { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "note": "adresse privée", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
     { "nom": "Rubriques (Bibliothèque BD)", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "stockage": "Cloudflare R2", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku", "Gemini", "Brickognize", "Rebrickable"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Stock foyer", "statut": "en service, lecture des tickets de caisse en cours", "hebergement": "Vercel", "base": "Neon", "outils": ["Open Food Facts"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" }
+    { "nom": "Stock foyer", "statut": "en service, lecture des tickets de caisse en cours", "hebergement": "Vercel", "base": "Neon", "outils": ["Open Food Facts"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
+    { "nom": "Rubriques Manga", "statut": "en conception", "note": "collection et revente", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Appli petits travaux", "statut": "en conception", "note": "demandes et interventions", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Niveau du puits", "statut": "en conception", "note": "niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Pompe de relevage (indicateur)", "statut": "en conception : capteur mini D1, boîtier LED, flux MQTT vers Ma conso", "note": "capteur et boîtier LED", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" }
   ]
 }
