@@ -6,7 +6,7 @@
 <title>Cartographie applicative</title>
 <style>
 :root{--bg:#fff;--fg:#1f1f1f;--mut:#5e5e5e;--line:#d6d6d2}
-body{margin:0 auto;padding:12px;max-width:560px;font:15px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+body{margin:0 auto;padding:12px;max-width:1100px;font:15px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 h1{font-size:21px;font-weight:600;margin:4px 0}
 h2{font-size:17px;font-weight:600;margin:20px 0 4px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
@@ -32,6 +32,12 @@ svg .b{font-size:14px;font-weight:600}
 .ambre rect{fill:#633806;stroke:#ef9f27}.ambre text{fill:#faeeda}
 .gris rect{fill:#444;stroke:#b3b3b3}.gris text{fill:#efefef}
 }
+.rouge rect{fill:#fcebeb;stroke:#a32d2d;stroke-width:2}.rouge text{fill:#791f1f}
+.projet rect.idee,.violet rect.idee,.gris rect.idee{stroke-dasharray:5 4}
+.fil{fill:none;stroke:#878787;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.rouge rect{fill:#791f1f;stroke:#f09595}.rouge text{fill:#fcebeb}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{padding:0;max-width:none}h1{margin:0}.sub{margin:0 0 4px}svg{height:172mm}h2{break-before:page;margin-top:0}#adr{columns:2;column-gap:12mm;font-size:13px}.p{break-inside:avoid;padding:6px 0}}
 </style>
 </head>
 <body>
@@ -49,11 +55,13 @@ const FAMILLES = {
   'Outils LEGO': ['ambre', '#ba7517'],
   'Autres': ['gris', '#878787']
 };
+const COLONNES = [['Bases et stockage', ['Bases et stockage']], ['IA', ['IA']], ['Outils', ['Outils LEGO', 'Autres', 'Hébergeurs']]];
 const svg = document.getElementById('g');
 const el = (t, a, p, s) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (s) n.textContent = s; p.appendChild(n); return n; };
 const liste = v => Array.isArray(v) ? v : v ? [v] : [];
 const web = u => /^https?:\/\//.test(u || '');
 const court = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const nue = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 // Famille d'un service qui n'en indique pas
 function famille(s) {
@@ -66,84 +74,137 @@ function famille(s) {
   return 'Autres';
 }
 
-// Adresse sur une ou deux lignes
-function couper(u) {
-  const s = u.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  if (s.length <= 25) return [s];
-  const i = s.indexOf('/') > 0 ? s.indexOf('/') : s.indexOf('.');
-  return [court(s.slice(0, i + 1), 26), court(s.slice(i + 1), 26)];
-}
-
-function boite(cls, x, y, w, h, url, lignes) {
+function boite(cls, x, y, w, h, url, lignes, o) {
+  o = o || {};
   const p = web(url) ? el('a', { href: url }, svg) : svg;
   const g = el('g', { class: cls }, p);
-  el('rect', { x: x, y: y, width: w, height: h, rx: 3 }, g);
+  el('rect', { x: x, y: y, width: w, height: h, rx: 3, class: o.idee ? 'idee' : '' }, g);
+  lignes = lignes.filter(Boolean);
   const pas = 16, y0 = y + h / 2 - (lignes.length - 1) * pas / 2;
   lignes.forEach((t, i) => el('text', { class: i ? '' : 'b', x: x + w / 2, y: y0 + i * pas, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, t));
 }
 
-fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
-  const projets = d.projets || [], services = Object.assign({}, d.services);
-  const cibles = p => [...new Set([...liste(p.hebergement), ...liste(p.base), ...liste(p.stockage), ...liste(p.outils)])];
-  const compte = {};
-  projets.forEach(p => cibles(p).forEach(c => { compte[c] = (compte[c] || 0) + 1; if (!services[c]) services[c] = { info: 'à décrire' }; }));
-
-  const defs = el('defs', {}, svg), fleches = el('g', {}, svg);
-  const noms = Object.keys(services);
-  const groupes = Object.keys(FAMILLES).map(f => [f, noms.filter(n => famille(services[n]) === f)]).filter(g => g[1].length);
-  const PH = 76;
-  const HS = groupes.reduce((h, g) => h + 28 + g[1].length * 50, 8), HP = 16 + projets.length * (PH + 12);
-  const H = Math.max(HS, HP), marge = (H - HS) / Math.max(groupes.length, 1);
-
-  const pos = {};
-  let y = 8;
-  groupes.forEach(([f, ns], k) => {
-    const [cls, col] = FAMILLES[f];
-    const m = el('marker', { id: 'm' + k, viewBox: '0 0 8 8', markerWidth: 7, markerHeight: 7, markerUnits: 'userSpaceOnUse', refX: 7, refY: 4, orient: 'auto' }, defs);
-    el('path', { d: 'M0,0 L8,4 L0,8 z', fill: col }, m);
-    el('text', { class: 'b', x: 244, y: y + 13 }, svg, f);
-    y += 20;
-    ns.forEach(n => {
-      const s = services[n], c = compte[n] || 0;
-      const info = s.quota != null ? c + ' sur ' + s.quota + (c >= s.quota ? ', plein' : '') : s.info || s.cout || '';
-      boite(cls, 244, y, 128, 42, s.url, [court(n, 16), court(info, 19)].filter(Boolean));
-      pos[n] = { y: y, col: col, m: 'm' + k, i: 0 };
-      y += 50;
-    });
-    y += 8 + marge;
-  });
-
-  const pas = (H - 16 - PH) / Math.max(projets.length - 1, 1);
-  projets.forEach((p, k) => {
-    const py = 8 + k * pas;
-    const m = (p.nom || '?').match(/^(.*?)\s*\((.*)\)$/);
-    const lignes = [court(m ? m[1] : p.nom || '?', 21)];
-    if (m) lignes.push(court(m[2], 26));
-    if (p.adresse) lignes.push(...couper(p.adresse));
-    if (p.note || !p.adresse) lignes.push(court(p.note || 'adresse à compléter', 26));
-    boite('violet', 8, py, 178, PH, p.adresse, lignes);
-    const cs = cibles(p).sort((a, b) => pos[a].y - pos[b].y);
-    cs.forEach((c, i) => {
-      const q = pos[c]; q.i++;
-      const y1 = py + PH * (i + 1) / (cs.length + 1), y2 = q.y + 42 * q.i / (compte[c] + 1);
-      el('path', { d: 'M187 ' + y1 + ' C214 ' + y1 + ' 212 ' + y2 + ' 242 ' + y2, fill: 'none', stroke: q.col, 'stroke-width': 1.5, 'marker-end': 'url(#' + q.m + ')' }, fleches);
-    });
-  });
-  svg.setAttribute('viewBox', '0 0 380 ' + (H + 4));
-
-  const adr = document.getElementById('adr');
+let D = null;
+function preparer(d) {
+  const projets = d.projets || [], services = Object.assign({}, d.services), compte = {}, hotes = [];
   projets.forEach(p => {
+    const h = liste(p.hebergement)[0] || '';
+    p._s = [...new Set([...liste(p.hebergement).slice(1), ...liste(p.base), ...liste(p.stockage), ...liste(p.outils)])];
+    [...liste(p.hebergement).slice(0, 1), ...p._s].forEach(c => { compte[c] = (compte[c] || 0) + 1; if (!services[c]) services[c] = { info: 'à décrire' }; });
+    let g = hotes.find(x => x.nom === h);
+    if (!g) hotes.push(g = { nom: h, projets: [] });
+    g.projets.push(p);
+  });
+  hotes.sort((a, b) => !a.nom - !b.nom);
+  const etat = n => {
+    const s = services[n], c = compte[n] || 0, plein = s.quota != null && c >= s.quota;
+    return { info: s.quota != null ? c + ' sur ' + s.quota + (plein ? ', plein' : '') : s.info || s.cout || '', cls: plein ? 'rouge' : FAMILLES[famille(s)][0], col: FAMILLES[famille(s)][1], url: s.url, fam: famille(s) };
+  };
+  return { projets, services, hotes, etat };
+}
+const idee = p => /conception|idée|à lancer/i.test(p.statut || '');
+const detail = p => p.adresse ? nue(p.adresse) + (p.note ? ' · ' + p.note : '') : p.note || 'adresse à compléter';
+
+function marqueurs() {
+  const defs = el('defs', {}, svg);
+  Object.values(FAMILLES).forEach(([n, col]) => {
+    const m = el('marker', { id: 'm-' + n, viewBox: '0 0 8 8', markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', refX: 7, refY: 4, orient: 'auto' }, defs);
+    el('path', { d: 'M0,0 L8,4 L0,8 z', fill: col }, m);
+  });
+}
+const fleche = (d, fam) => el('path', { d: d, fill: 'none', stroke: FAMILLES[fam][1], 'stroke-width': 1.8, 'marker-end': 'url(#m-' + FAMILLES[fam][0] + ')' }, svg);
+
+// Paysage : hébergeur | projet | bases | IA | outils. Une ligne par projet, aucun trait ne se croise.
+function paysage() {
+  const B = 38, E = 12, XH = 4, WH = 150, XP = 204, WP = 300, XS = [556, 736, 916], WS = 140;
+  let y = 30;
+  [['Hébergeurs', XH + WH / 2], ['Projets', XP + WP / 2], ...COLONNES.map((c, i) => [c[0], XS[i] + WS / 2])].forEach(([t, x]) => el('text', { class: 'b', x: x, y: 14, 'text-anchor': 'middle' }, svg, t));
+  D.hotes.forEach(h => {
+    const y0 = y;
+    h.projets.forEach(p => {
+      const cols = COLONNES.map(c => p._s.filter(n => c[1].includes(D.etat(n).fam)));
+      const plusieurs = p._s.length > 1;
+      const n = Math.max(1, plusieurs ? 2 : 1, ...cols.map(c => c.length));
+      const H = n * B + (n - 1) * E;
+      const yt = plusieurs ? y + B + E / 2 : y + B / 2;
+      const hp = 40, yp = Math.max(y, Math.min(yt - hp / 2, y + H - hp));
+      boite('violet', XP, plusieurs ? yp : y - 1, WP, hp, p.adresse, [court(p.nom || '?', 38), court(detail(p), 50)], { idee: idee(p) });
+      const yl = plusieurs ? yp + hp / 2 : yt;
+      fleche('M' + (XP - 1) + ' ' + yl + ' H' + (XH + WH + 3), 'Hébergeurs');
+      const dernier = cols.reduce((m, c, i) => c.length ? i : m, -1);
+      if (dernier >= 0) {
+        if (plusieurs) el('path', { class: 'fil', d: 'M' + (XP + WP + 1) + ' ' + yt + ' H' + (XS[dernier] - 26) }, svg);
+        cols.forEach((c, i) => c.forEach((s, k) => {
+          const e = D.etat(s), by = y + k * (B + E), bx = XS[i], cy = by + B / 2;
+          boite(e.cls, bx, by, WS, B, e.url, [court(s, 18), court(e.info, 21)]);
+          fleche(plusieurs ? 'M' + (bx - 26) + ' ' + yt + ' V' + cy + ' H' + (bx - 2) : 'M' + (XP + WP + 1) + ' ' + cy + ' H' + (bx - 2), e.fam);
+        }));
+      }
+      y += H + 13;
+    });
+    const s = D.services[h.nom] || {};
+    boite(h.nom ? 'bleu' : 'gris', XH, y0 - 1, WH, y - y0 - 11, s.url, h.nom ? [h.nom, court(s.info || '', 22), h.projets.length + (h.projets.length > 1 ? ' projets' : ' projet')].slice(0, y - y0 > 60 ? 3 : 2) : ['À choisir'], { idee: !h.nom });
+    y += 8;
+  });
+  svg.setAttribute('viewBox', '0 0 1060 ' + y);
+}
+
+// Portrait (téléphone) : un cadre par hébergeur, les services sous chaque projet.
+function portrait() {
+  let y = 4;
+  D.hotes.forEach(h => {
+    const y0 = y, s = D.services[h.nom] || {};
+    const cadre = el('g', { class: h.nom ? 'bleu' : 'gris' }, svg);
+    const r = el('rect', { x: 2, y: y0, width: 376, height: 10, rx: 5 }, cadre);
+    el('text', { class: 'b', x: 14, y: y0 + 20 }, cadre, h.nom ? h.nom + ' · ' + (s.info || '') : 'Hébergeur à choisir');
+    y += 32;
+    h.projets.forEach(p => {
+      boite('violet', 12, y, 356, 44, p.adresse, [court(p.nom || '?', 40), court(detail(p), 56)], { idee: idee(p) });
+      y += 44;
+      const debut = y;
+      COLONNES.flatMap(c => p._s.filter(n => c[1].includes(D.etat(n).fam))).forEach(n => {
+        const e = D.etat(n);
+        y += 8;
+        boite(e.cls, 70, y, 298, 30, e.url, [n + ' · ' + e.info]);
+        el('path', { class: 'fil', d: 'M34 ' + debut + ' V' + (y + 15) }, svg);
+        fleche('M34 ' + (y + 15) + ' H68', e.fam);
+        y += 30;
+      });
+      y += 14;
+    });
+    r.setAttribute('height', y - y0 - 2);
+    y += 12;
+  });
+  svg.setAttribute('viewBox', '0 0 380 ' + y);
+}
+
+let mode = '';
+function dessiner(force) {
+  if (!D) return;
+  const m = force || (innerWidth >= 640 ? 'paysage' : 'portrait');
+  if (m === mode) return;
+  mode = m; svg.textContent = ''; marqueurs(); m === 'paysage' ? paysage() : portrait();
+}
+addEventListener('resize', () => dessiner());
+addEventListener('beforeprint', () => dessiner('paysage'));
+addEventListener('afterprint', () => dessiner());
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  D = preparer(d);
+  dessiner();
+  const adr = document.getElementById('adr');
+  D.projets.forEach(p => {
     const b = adr.appendChild(document.createElement('div')); b.className = 'p';
     b.appendChild(document.createElement('b')).textContent = p.nom || '?';
     const ligne = (titre, u, vide) => {
       const l = b.appendChild(document.createElement('div')); l.append(titre + ' : ');
       if (web(u)) { const a = l.appendChild(document.createElement('a')); a.href = u; a.textContent = u; } else l.append(u || vide);
     };
-    ligne('Appli', p.adresse, p.note || 'à compléter');
-    ligne('Code', p.depot, 'à compléter');
+    ligne('Appli', p.adresse, /priv/i.test(p.note || '') ? p.note : idee(p) ? 'pas encore en ligne' : 'à compléter');
+    ligne('Code', p.depot, idee(p) ? 'pas encore' : 'à compléter');
     ligne('Statut', p.statut, 'à compléter');
   });
-  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + projets.length + ' projets. Touche une case pour ouvrir son adresse.';
+  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Rouge : quota gratuit plein.';
 }).catch(() => { document.getElementById('maj').textContent = 'Impossible de lire data.json.'; });
 </script>
 </body>
