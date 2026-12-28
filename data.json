@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-25",
+  "maj": "2026-12-28",
   "services": {
     "GitHub Pages": { "famille": "Hébergeurs", "info": "gratuit", "quota": null, "url": "https://github.com/buhot" },
     "Raspberry Pi": { "famille": "Hébergeurs", "info": "serveur et base", "quota": null, "url": "" },
@@ -20,7 +20,8 @@
   "projets": [
     { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub Pages", "base": "", "outils": [], "adresse": "https://buhot.github.io/Scene-de-menage/", "depot": "https://github.com/buhot/Scene-de-menage" },
     { "nom": "Assiette", "statut": "en cours", "note": "page à activer", "hebergement": "GitHub Pages", "base": "", "outils": [], "adresse": "https://buhot.github.io/assiette/", "depot": "https://github.com/buhot/assiette" },
-    { "nom": "Domotique compteur (maison)", "statut": "en service", "note": "adresse privée", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
+    { "nom": "Domotique compteur (maison)", "statut": "en service", "note": "Ma conso, Wi-Fi maison", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "http://192.168.1.13:8080", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
+    { "nom": "Ampèremètre vintage", "statut": "en service : D1 mini et servomoteur, lit la pince « maison » sur le Raspberry Pi (MQTT)", "note": "étalonnage, Wi-Fi maison", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "http://192.168.1.3", "depot": "" },
     { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "note": "adresse privée", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
     { "nom": "Rubriques (Bibliothèque BD)", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "stockage": "Cloudflare R2", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
     { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku", "Gemini", "Brickognize", "Rebrickable"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
