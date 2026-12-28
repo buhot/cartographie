@@ -224,9 +224,9 @@
       "depot": ""
     },
     {
-      "nom": "Pompe de relevage (indicateur)",
-      "statut": "arrêté le 28/12/2026 : information reprise par le projet Détecteur d'équipement et son affichage",
-      "note": "arrêté, repris par Détecteur d'équipement",
+      "nom": "Détecteur d'équipement",
+      "statut": "en conception : signature des équipements, à tester chez moi",
+      "note": "adresse à venir",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [],
