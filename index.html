@@ -5,97 +5,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartographie applicative</title>
 <style>
-body{margin:0;padding:12px;font:14px/1.4 -apple-system,system-ui,sans-serif;background:#fff;color:#1f1f1f}
-h1{font-size:20px;font-weight:500;margin:4px 0}
-.sub{color:#6b6b6b;font-size:12px;margin:0 0 8px}
+:root{--bg:#fff;--fg:#1f1f1f;--mut:#5e5e5e;--line:#d6d6d2}
+body{margin:0 auto;padding:12px;max-width:1100px;font:15px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:21px;font-weight:600;margin:4px 0}
+h2{font-size:17px;font-weight:600;margin:20px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 svg{width:100%;height:auto;display:block}
-text{font-size:12px;fill:#1f1f1f}
-.small{font-size:10px;fill:#6b6b6b}
-.proj rect{fill:#eeedfe;stroke:#7f77dd;stroke-width:.8}
-.libre rect{fill:#e3f1d6;stroke:#639922;stroke-width:.8}
-.paid rect{fill:#faeed9;stroke:#ba7517;stroke-width:.8}
-.edge{fill:none;stroke:#8a8a86;stroke-width:1.2}
-.dash{stroke-dasharray:4 3}
-@media (prefers-color-scheme: dark){
-  body{background:#1c1c1b;color:#f0f0ee}
-  text{fill:#f0f0ee}.small{fill:#a0a09c}
-  .proj rect{fill:#26215c;stroke:#7f77dd}
-  .libre rect{fill:#173404;stroke:#639922}
-  .paid rect{fill:#412402;stroke:#ba7517}
-  .edge{stroke:#9a9a96}
+svg text{font-size:12px;fill:var(--fg)}
+svg .b{font-size:14px;font-weight:600}
+.violet rect{fill:#eeedfe;stroke:#534ab7}.violet text{fill:#3c3489}
+.bleu rect{fill:#e6f1fb;stroke:#185fa5}.bleu text{fill:#0c447c}
+.vert rect{fill:#eaf3de;stroke:#3b6d11}.vert text{fill:#27500a}
+.corail rect{fill:#faece7;stroke:#993c1d}.corail text{fill:#712b13}
+.ambre rect{fill:#faeeda;stroke:#854f0b}.ambre text{fill:#633806}
+.gris rect{fill:#efefef;stroke:#5e5e5e}.gris text{fill:#444}
+.p{border-top:1px solid var(--line);padding:9px 0}
+.p b{font-weight:600}
+.p div{overflow-wrap:anywhere}
+.p a{color:inherit}
+@media (prefers-color-scheme:dark){
+:root{--bg:#1c1c1b;--fg:#f0f0ee;--mut:#b3b3b3;--line:#3c3c3a}
+.violet rect{fill:#3c3489;stroke:#afa9ec}.violet text{fill:#eeedfe}
+.bleu rect{fill:#0c447c;stroke:#85b7eb}.bleu text{fill:#e6f1fb}
+.vert rect{fill:#27500a;stroke:#97c459}.vert text{fill:#eaf3de}
+.corail rect{fill:#712b13;stroke:#f0997b}.corail text{fill:#faece7}
+.ambre rect{fill:#633806;stroke:#ef9f27}.ambre text{fill:#faeeda}
+.gris rect{fill:#444;stroke:#b3b3b3}.gris text{fill:#efefef}
 }
+.rouge rect{fill:#fcebeb;stroke:#a32d2d;stroke-width:2}.rouge text{fill:#791f1f}
+.projet rect.idee,.violet rect.idee,.gris rect.idee{stroke-dasharray:5 4}
+.fil{fill:none;stroke:#878787;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.rouge rect{fill:#791f1f;stroke:#f09595}.rouge text{fill:#fcebeb}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{padding:0;max-width:none}h1{margin:0}.sub{margin:0 0 4px}svg{height:172mm}h2{break-before:page;margin-top:0}#adr{columns:2;column-gap:12mm;font-size:13px}.p{break-inside:avoid;padding:6px 0}}
 </style>
 </head>
 <body>
 <h1>Cartographie applicative</h1>
 <p class="sub" id="maj">Chargement…</p>
-<svg id="g" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg"></svg>
-<p class="sub">Gauche : projets. Droite : services et outils. Flèche pleine : lien confirmé. Pointillés : outil lié, cible à confirmer. Vert : gratuit. Ambre : payant.</p>
+<svg id="g" viewBox="0 0 380 600" role="img" aria-label="Projets reliés par des flèches à leurs services" xmlns="http://www.w3.org/2000/svg"></svg>
+<h2>Adresses</h2>
+<div id="adr"></div>
 <script>
 const NS = 'http://www.w3.org/2000/svg';
-const el = (t, a, parent) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (parent) parent.appendChild(n); return n; };
-const txt = (parent, x, y, s, cls) => { const t = el('text', {x: x, y: y, class: cls || ''}, parent); t.textContent = s; return t; };
+const FAMILLES = {
+  'Hébergeurs': ['bleu', '#378add'],
+  'Bases et stockage': ['vert', '#639922'],
+  'IA': ['corail', '#d85a30'],
+  'Outils LEGO': ['ambre', '#ba7517'],
+  'Autres': ['gris', '#878787']
+};
+const COLONNES = [['Bases et stockage', ['Bases et stockage']], ['IA', ['IA']], ['Outils', ['Outils LEGO', 'Autres', 'Hébergeurs']]];
+const svg = document.getElementById('g');
+const el = (t, a, p, s) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (s) n.textContent = s; p.appendChild(n); return n; };
+const liste = v => Array.isArray(v) ? v : v ? [v] : [];
+const web = u => /^https?:\/\//.test(u || '');
+const court = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const nue = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  const svg = document.getElementById('g');
-  const projets = d.projets || [];
-  const services = d.services || {};
-  const names = Object.keys(services);
-  const NH = 38, GAP = 10, TOP = 20, PX = 20, PW = 230, SX = 430, SW = 230;
-  const rows = Math.max(projets.length, names.length, 1);
-  svg.setAttribute('viewBox', '0 0 680 ' + (TOP * 2 + rows * (NH + GAP)));
+// Famille d'un service qui n'en indique pas
+function famille(s) {
+  if (FAMILLES[s.famille]) return s.famille;
+  const t = (s.type || '').toLowerCase();
+  if (/héberg|serveur|code/.test(t)) return 'Hébergeurs';
+  if (/base|stock/.test(t)) return 'Bases et stockage';
+  if (/^ia$/.test(t)) return 'IA';
+  if (/lego/.test(t)) return 'Outils LEGO';
+  return 'Autres';
+}
 
+function boite(cls, x, y, w, h, url, lignes, o) {
+  o = o || {};
+  const p = web(url) ? el('a', { href: url }, svg) : svg;
+  const g = el('g', { class: cls }, p);
+  el('rect', { x: x, y: y, width: w, height: h, rx: 3, class: o.idee ? 'idee' : '' }, g);
+  lignes = lignes.filter(Boolean);
+  const pas = 16, y0 = y + h / 2 - (lignes.length - 1) * pas / 2;
+  lignes.forEach((t, i) => el('text', { class: i ? '' : 'b', x: x + w / 2, y: y0 + i * pas, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, t));
+}
+
+let D = null;
+function preparer(d) {
+  const projets = d.projets || [], services = Object.assign({}, d.services), compte = {}, hotes = [];
+  projets.forEach(p => {
+    const h = liste(p.hebergement)[0] || '';
+    p._s = [...new Set([...liste(p.hebergement).slice(1), ...liste(p.base), ...liste(p.stockage), ...liste(p.outils)])];
+    [...liste(p.hebergement).slice(0, 1), ...p._s].forEach(c => { compte[c] = (compte[c] || 0) + 1; if (!services[c]) services[c] = { info: 'à décrire' }; });
+    let g = hotes.find(x => x.nom === h);
+    if (!g) hotes.push(g = { nom: h, projets: [] });
+    g.projets.push(p);
+  });
+  hotes.sort((a, b) => !a.nom - !b.nom);
+  const etat = n => {
+    const s = services[n], c = compte[n] || 0, plein = s.quota != null && c >= s.quota;
+    return { info: s.quota != null ? c + ' sur ' + s.quota + (plein ? ', plein' : '') : s.info || s.cout || '', cls: plein ? 'rouge' : FAMILLES[famille(s)][0], col: FAMILLES[famille(s)][1], url: s.url, fam: famille(s) };
+  };
+  return { projets, services, hotes, etat };
+}
+const idee = p => /conception|idée|à lancer/i.test(p.statut || '');
+const arrete = p => /^arrêté/i.test(p.statut || '');
+const detail = p => p.adresse ? nue(p.adresse) + (p.note ? ' · ' + p.note : '') : p.note || 'adresse à compléter';
+
+function marqueurs() {
   const defs = el('defs', {}, svg);
-  const mk = el('marker', {id: 'ar', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto'}, defs);
-  el('path', {d: 'M0,0 L8,4 L0,8 z', fill: '#8a8a86'}, mk);
-
-  const pos = {};
-  names.forEach((nom, i) => {
-    const s = services[nom];
-    const y = TOP + i * (NH + GAP);
-    pos[nom] = {x: SX, y: y + NH / 2};
-    const cls = (s.cout && !/gratuit/i.test(s.cout)) ? 'paid' : 'libre';
-    const g = el('g', {class: cls}, svg);
-    el('rect', {x: SX, y: y, width: SW, height: NH, rx: 8}, g);
-    txt(g, SX + 10, y + 16, nom);
-    const sub = [s.type, s.quota != null ? 'quota ' + s.quota : '', s.cout || s.gratuit || ''].filter(Boolean).join(' · ');
-    txt(g, SX + 10, y + 30, sub, 'small');
+  Object.values(FAMILLES).forEach(([n, col]) => {
+    const m = el('marker', { id: 'm-' + n, viewBox: '0 0 8 8', markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', refX: 7, refY: 4, orient: 'auto' }, defs);
+    el('path', { d: 'M0,0 L8,4 L0,8 z', fill: col }, m);
   });
+}
+const fleche = (d, fam) => el('path', { d: d, fill: 'none', stroke: FAMILLES[fam][1], 'stroke-width': 1.8, 'marker-end': 'url(#m-' + FAMILLES[fam][0] + ')' }, svg);
 
-  const manquants = new Set();
-  const compte = {};
-  projets.forEach((p, i) => {
-    const y = TOP + i * (NH + GAP);
-    const yc = y + NH / 2;
-    const g = el('g', {class: 'proj'}, svg);
-    el('rect', {x: PX, y: y, width: PW, height: NH, rx: 8}, g);
-    txt(g, PX + 10, y + 16, p.nom || '?');
-    txt(g, PX + 10, y + 30, [p.statut, p.role, p.adresse].filter(Boolean).join(' · '), 'small');
-
-    const cibles = [];
-    if (p.hebergement) cibles.push([p.hebergement, false]);
-    if (p.base) cibles.push([p.base, false]);
-    (p.outils || []).forEach(o => cibles.push([o, true]));
-    cibles.forEach(([t, dash]) => {
-      compte[t] = (compte[t] || 0) + 1;
-      const q = pos[t];
-      if (!q) { manquants.add(t); return; }
-      el('path', {
-        d: 'M' + (PX + PW) + ',' + yc + ' C' + (PX + PW + 90) + ',' + yc + ' ' + (q.x - 90) + ',' + q.y + ' ' + (q.x - 2) + ',' + q.y,
-        class: 'edge' + (dash ? ' dash' : ''),
-        'marker-end': 'url(#ar)'
-      }, svg);
+// Paysage : hébergeur | projet | bases | IA | outils. Une ligne par projet, aucun trait ne se croise.
+function paysage() {
+  const B = 38, E = 12, XH = 4, WH = 150, XP = 204, WP = 300, XS = [556, 736, 916], WS = 140;
+  let y = 30;
+  [['Hébergeurs', XH + WH / 2], ['Projets', XP + WP / 2], ...COLONNES.map((c, i) => [c[0], XS[i] + WS / 2])].forEach(([t, x]) => el('text', { class: 'b', x: x, y: 14, 'text-anchor': 'middle' }, svg, t));
+  D.hotes.forEach(h => {
+    const y0 = y;
+    h.projets.forEach(p => {
+      const cols = COLONNES.map(c => p._s.filter(n => c[1].includes(D.etat(n).fam)));
+      const plusieurs = p._s.length > 1;
+      const n = Math.max(1, plusieurs ? 2 : 1, ...cols.map(c => c.length));
+      const H = n * B + (n - 1) * E;
+      const yt = plusieurs ? y + B + E / 2 : y + B / 2;
+      const hp = 40, yp = Math.max(y, Math.min(yt - hp / 2, y + H - hp));
+      boite('violet', XP, plusieurs ? yp : y - 1, WP, hp, p.adresse, [court(p.nom || '?', 38), court(detail(p), 50)], { idee: idee(p) });
+      const yl = plusieurs ? yp + hp / 2 : yt;
+      fleche('M' + (XP - 1) + ' ' + yl + ' H' + (XH + WH + 3), 'Hébergeurs');
+      const dernier = cols.reduce((m, c, i) => c.length ? i : m, -1);
+      if (dernier >= 0) {
+        if (plusieurs) el('path', { class: 'fil', d: 'M' + (XP + WP + 1) + ' ' + yt + ' H' + (XS[dernier] - 26) }, svg);
+        cols.forEach((c, i) => c.forEach((s, k) => {
+          const e = D.etat(s), by = y + k * (B + E), bx = XS[i], cy = by + B / 2;
+          boite(e.cls, bx, by, WS, B, e.url, [court(s, 18), court(e.info, 21)]);
+          fleche(plusieurs ? 'M' + (bx - 26) + ' ' + yt + ' V' + cy + ' H' + (bx - 2) : 'M' + (XP + WP + 1) + ' ' + cy + ' H' + (bx - 2), e.fam);
+        }));
+      }
+      y += H + 13;
     });
+    const s = D.services[h.nom] || {};
+    boite(h.nom ? 'bleu' : 'gris', XH, y0 - 1, WH, y - y0 - 11, s.url, h.nom ? [h.nom, court(s.info || '', 22), h.projets.length + (h.projets.length > 1 ? ' projets' : ' projet')].slice(0, y - y0 > 60 ? 3 : 2) : ['À choisir'], { idee: !h.nom });
+    y += 8;
   });
+  svg.setAttribute('viewBox', '0 0 1060 ' + y);
+}
 
-  const quotas = names.filter(n => services[n].quota != null).map(n => n + ' : ' + (compte[n] || 0) + '/' + services[n].quota);
-  let statut = 'Mise à jour : ' + (d.maj || '?');
-  if (quotas.length) statut += ' · Quotas : ' + quotas.join(', ');
-  if (manquants.size) statut += ' · Non listés dans les services : ' + [...manquants].join(', ');
-  document.getElementById('maj').textContent = statut;
-}).catch(() => {
-  document.getElementById('maj').textContent = 'Impossible de lire data.json.';
-});
+// Portrait (téléphone) : un cadre par hébergeur, les services sous chaque projet.
+function portrait() {
+  let y = 4;
+  D.hotes.forEach(h => {
+    const y0 = y, s = D.services[h.nom] || {};
+    const cadre = el('g', { class: h.nom ? 'bleu' : 'gris' }, svg);
+    const r = el('rect', { x: 2, y: y0, width: 376, height: 10, rx: 5 }, cadre);
+    el('text', { class: 'b', x: 14, y: y0 + 20 }, cadre, h.nom ? h.nom + ' · ' + (s.info || '') : 'Hébergeur à choisir');
+    y += 32;
+    h.projets.forEach(p => {
+      boite('violet', 12, y, 356, 44, p.adresse, [court(p.nom || '?', 40), court(detail(p), 56)], { idee: idee(p) });
+      y += 44;
+      const debut = y;
+      COLONNES.flatMap(c => p._s.filter(n => c[1].includes(D.etat(n).fam))).forEach(n => {
+        const e = D.etat(n);
+        y += 8;
+        boite(e.cls, 70, y, 298, 30, e.url, [n + ' · ' + e.info]);
+        el('path', { class: 'fil', d: 'M34 ' + debut + ' V' + (y + 15) }, svg);
+        fleche('M34 ' + (y + 15) + ' H68', e.fam);
+        y += 30;
+      });
+      y += 14;
+    });
+    r.setAttribute('height', y - y0 - 2);
+    y += 12;
+  });
+  svg.setAttribute('viewBox', '0 0 380 ' + y);
+}
+
+let mode = '';
+function dessiner(force) {
+  if (!D) return;
+  const m = force || (innerWidth >= 640 ? 'paysage' : 'portrait');
+  if (m === mode) return;
+  mode = m; svg.textContent = ''; marqueurs(); m === 'paysage' ? paysage() : portrait();
+}
+addEventListener('resize', () => dessiner());
+addEventListener('beforeprint', () => dessiner('paysage'));
+addEventListener('afterprint', () => dessiner());
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  D = preparer(d);
+  dessiner();
+  const adr = document.getElementById('adr');
+  D.projets.forEach(p => {
+    const b = adr.appendChild(document.createElement('div')); b.className = 'p';
+    b.appendChild(document.createElement('b')).textContent = p.nom || '?';
+    const ligne = (titre, u, vide) => {
+      const l = b.appendChild(document.createElement('div')); l.append(titre + ' : ');
+      if (web(u)) { const a = l.appendChild(document.createElement('a')); a.href = u; a.textContent = u; } else l.append(u || vide);
+    };
+    ligne('Appli', p.adresse, /priv/i.test(p.note || '') ? p.note : arrete(p) ? 'aucune, projet arrêté' : idee(p) ? 'pas encore en ligne' : 'à compléter');
+    ligne('Code', p.depot, arrete(p) ? 'non publié, projet arrêté' : idee(p) ? 'pas encore' : 'à compléter');
+    ligne('Statut', p.statut, 'à compléter');
+  });
+  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Rouge : quota gratuit plein.';
+}).catch(() => { document.getElementById('maj').textContent = 'Impossible de lire data.json.'; });
 </script>
 </body>
 </html>

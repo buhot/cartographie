@@ -1,24 +1,34 @@
 {
-  "maj": "2026-12-22",
+  "maj": "2026-12-28",
   "services": {
-    "Supabase": { "type": "base de données", "gratuit": "2 projets actifs", "payant": "25 $/mois dès le 3e projet actif", "quota": 2 },
-    "Cloudflare": { "type": "hébergement", "gratuit": "100 000 requêtes/jour", "payant": "5 $/mois par compte", "quota": null },
-    "GitHub": { "type": "code", "gratuit": "dépôts publics et privés", "payant": "Pro ~4 $/mois si besoin", "quota": null },
-    "Claude Haiku": { "type": "IA", "cout": "5 €/mois", "quota": null },
-    "Gemini": { "type": "IA", "cout": "gratuit", "quota": null },
-    "Rubrickable": { "type": "outil", "cout": "gratuit", "quota": null },
-    "Brickognize": { "type": "reconnaissance LEGO", "cout": "gratuit (à vérifier)", "quota": null },
-    "Raspberry Pi": { "type": "serveur à la maison", "gratuit": "matériel déjà en service", "quota": null },
-    "Cloudflare D1": { "type": "base de données", "gratuit": "100 000 écritures/jour", "payant": "5 $/mois par compte (à vérifier)", "quota": null }
+    "GitHub Pages": { "famille": "Hébergeurs", "info": "gratuit", "quota": null, "url": "https://github.com/buhot" },
+    "Raspberry Pi": { "famille": "Hébergeurs", "info": "serveur et base", "quota": null, "url": "" },
+    "Cloudflare": { "famille": "Hébergeurs", "info": "gratuit", "gratuit": "100 000 requêtes/jour", "payant": "5 $/mois par compte", "quota": null, "url": "https://dash.cloudflare.com" },
+    "Vercel": { "famille": "Hébergeurs", "info": "gratuit", "gratuit": "1 million d'appels/mois", "payant": "20 $/mois par personne (offre Pro)", "quota": null, "url": "https://vercel.com/dashboard" },
+    "Cloudflare D1": { "famille": "Bases et stockage", "info": "base, gratuit", "gratuit": "100 000 écritures/jour", "payant": "5 $/mois par compte (à vérifier)", "quota": null, "url": "https://dash.cloudflare.com" },
+    "Cloudflare R2": { "famille": "Bases et stockage", "info": "images", "quota": null, "url": "https://dash.cloudflare.com" },
+    "Supabase": { "famille": "Bases et stockage", "info": "base", "gratuit": "2 projets actifs", "payant": "25 $/mois dès le 3e projet actif", "quota": 2, "url": "https://supabase.com/dashboard" },
+    "Neon": { "famille": "Bases et stockage", "info": "base, gratuit", "gratuit": "1 Go et 100 h de calcul/mois", "payant": "à l'usage (offre Launch)", "quota": null, "url": "https://console.neon.tech" },
+    "Claude Haiku": { "famille": "IA", "info": "payant, 5 €/mois", "payant": "5 €/mois", "quota": null, "url": "https://platform.claude.com" },
+    "Claude Opus": { "famille": "IA", "info": "payant, à l'usage", "payant": "5 à 10 centimes par ticket lu (estimation)", "quota": null, "url": "https://platform.claude.com" },
+    "Gemini": { "famille": "IA", "info": "gratuit", "quota": null, "url": "https://aistudio.google.com" },
+    "Brickognize": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://brickognize.com" },
+    "Rebrickable": { "famille": "Outils LEGO", "info": "gratuit", "quota": null, "url": "https://rebrickable.com" },
+    "Open Food Facts": { "famille": "Autres", "info": "gratuit", "quota": null, "url": "https://fr.openfoodfacts.org" },
+    "Gmail": { "famille": "Autres", "info": "tickets par e-mail", "quota": null, "url": "https://mail.google.com" }
   },
   "projets": [
-    { "nom": "Assiette", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/assiette", "depot": "https://github.com/buhot/assiette" },
-    { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "https://buhot.github.io/scene-de-menage", "depot": "https://github.com/buhot/Scene-de-menage" },
-    { "nom": "Stock foyer", "statut": "à compléter", "hebergement": "GitHub", "base": "", "outils": [], "adresse": "", "depot": "" },
-    { "nom": "Bibliothèque BD", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Brickognize", "Rubrickable", "Gemini"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
-    { "nom": "Indicateur pompe de relevage", "role": "capteur mini D1, boîtier LED, flux MQTT vers Ma conso", "statut": "en conception", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
-    { "nom": "Domotique compteur (maison)", "statut": "en service", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" },
-    { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/capteur-courant-esp32" }
+    { "nom": "Scène de ménage", "statut": "en cours", "hebergement": "GitHub Pages", "base": "", "outils": [], "adresse": "https://buhot.github.io/Scene-de-menage/", "depot": "https://github.com/buhot/Scene-de-menage" },
+    { "nom": "Assiette", "statut": "en cours", "note": "page à activer", "hebergement": "GitHub Pages", "base": "", "outils": [], "adresse": "https://buhot.github.io/assiette/", "depot": "https://github.com/buhot/assiette" },
+    { "nom": "Domotique compteur (maison)", "statut": "en service", "note": "Ma conso, Wi-Fi maison", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "http://192.168.1.13:8080", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
+    { "nom": "Ampèremètre vintage", "statut": "en service : D1 mini et servomoteur, lit la pince « maison » sur le Raspberry Pi (MQTT)", "note": "étalonnage, Wi-Fi maison", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "http://192.168.1.3", "depot": "" },
+    { "nom": "Domotique compteur (test ami)", "statut": "en test, boîtier pas encore relié", "note": "adresse privée", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "https://github.com/buhot/Capteur-courant-esp32" },
+    { "nom": "Rubriques (Bibliothèque BD)", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "stockage": "Cloudflare R2", "outils": ["Claude Haiku"], "adresse": "https://rubriques.vincent-buhot.workers.dev", "depot": "" },
+    { "nom": "Inventaire Lego", "statut": "en cours", "hebergement": "Cloudflare", "base": "Supabase", "outils": ["Claude Haiku", "Gemini", "Brickognize", "Rebrickable"], "adresse": "https://inventaire-lego.vincent-buhot.workers.dev", "depot": "" },
+    { "nom": "Stock foyer", "statut": "en service, avec lecture des tickets de caisse (photo, PDF, e-mail)", "hebergement": "Vercel", "base": "Neon", "outils": ["Claude Opus", "Open Food Facts", "Gmail"], "adresse": "https://stock-foyer.vercel.app", "depot": "https://github.com/buhot/stock-foyer" },
+    { "nom": "Rubriques Manga", "statut": "en conception", "note": "collection et revente", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Appli petits travaux", "statut": "en conception", "note": "demandes et interventions", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Niveau du puits", "statut": "en conception", "note": "niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
+    { "nom": "Pompe de relevage (indicateur)", "statut": "arrêté le 28/12/2026 : information reprise par le projet Détecteur d'équipement et son affichage", "note": "arrêté, repris par Détecteur d'équipement", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" }
   ]
 }
