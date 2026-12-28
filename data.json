@@ -29,6 +29,6 @@
     { "nom": "Rubriques Manga", "statut": "en conception", "note": "collection et revente", "hebergement": "Cloudflare", "base": "Cloudflare D1", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Appli petits travaux", "statut": "en conception", "note": "demandes et interventions", "hebergement": "", "base": "", "outils": [], "adresse": "", "depot": "" },
     { "nom": "Niveau du puits", "statut": "en conception", "note": "niveau d'eau et alerte", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" },
-    { "nom": "Pompe de relevage (indicateur)", "statut": "en conception : capteur mini D1, boîtier LED, flux MQTT vers Ma conso", "note": "capteur et boîtier LED", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" }
+    { "nom": "Pompe de relevage (indicateur)", "statut": "arrêté le 28/12/2026 : information reprise par le projet Détecteur d'équipement et son affichage", "note": "arrêté, repris par Détecteur d'équipement", "hebergement": "Raspberry Pi", "base": "", "outils": [], "adresse": "", "depot": "" }
   ]
 }

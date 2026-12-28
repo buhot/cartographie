@@ -103,6 +103,7 @@ function preparer(d) {
   return { projets, services, hotes, etat };
 }
 const idee = p => /conception|idée|à lancer/i.test(p.statut || '');
+const arrete = p => /^arrêté/i.test(p.statut || '');
 const detail = p => p.adresse ? nue(p.adresse) + (p.note ? ' · ' + p.note : '') : p.note || 'adresse à compléter';
 
 function marqueurs() {
@@ -200,8 +201,8 @@ fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
       const l = b.appendChild(document.createElement('div')); l.append(titre + ' : ');
       if (web(u)) { const a = l.appendChild(document.createElement('a')); a.href = u; a.textContent = u; } else l.append(u || vide);
     };
-    ligne('Appli', p.adresse, /priv/i.test(p.note || '') ? p.note : idee(p) ? 'pas encore en ligne' : 'à compléter');
-    ligne('Code', p.depot, idee(p) ? 'pas encore' : 'à compléter');
+    ligne('Appli', p.adresse, /priv/i.test(p.note || '') ? p.note : arrete(p) ? 'aucune, projet arrêté' : idee(p) ? 'pas encore en ligne' : 'à compléter');
+    ligne('Code', p.depot, arrete(p) ? 'non publié, projet arrêté' : idee(p) ? 'pas encore' : 'à compléter');
     ligne('Statut', p.statut, 'à compléter');
   });
   document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Rouge : quota gratuit plein.';
