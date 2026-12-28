@@ -225,13 +225,13 @@
     },
     {
       "nom": "Détecteur d'équipement",
-      "statut": "en conception : signature des équipements, à tester chez moi",
-      "note": "adresse à venir",
+      "statut": "en cours : signature des équipements, à tester chez moi",
+      "note": "Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [],
-      "adresse": "",
-      "depot": ""
+      "adresse": "http://192.168.1.13:8080/appareils/",
+      "depot": "https://github.com/buhot/Capteur-courant-esp32"
     },
     {
       "nom": "Lunettes connectées",
