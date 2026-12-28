@@ -129,7 +129,7 @@ function paysage() {
       const H = n * B + (n - 1) * E;
       const yt = plusieurs ? y + B + E / 2 : y + B / 2;
       const hp = 40, yp = Math.max(y, Math.min(yt - hp / 2, y + H - hp));
-      boite('violet', XP, plusieurs ? yp : y - 1, WP, hp, p.adresse, [court(p.nom || '?', 38), court(detail(p), 50)], { idee: idee(p) });
+      boite(arrete(p) ? 'gris' : 'violet', XP, plusieurs ? yp : y - 1, WP, hp, p.adresse, [court(p.nom || '?', 38), court(detail(p), 50)], { idee: idee(p) });
       const yl = plusieurs ? yp + hp / 2 : yt;
       fleche('M' + (XP - 1) + ' ' + yl + ' H' + (XH + WH + 3), 'Hébergeurs');
       const dernier = cols.reduce((m, c, i) => c.length ? i : m, -1);
@@ -160,7 +160,7 @@ function portrait() {
     el('text', { class: 'b', x: 14, y: y0 + 20 }, cadre, h.nom ? h.nom + ' · ' + (s.info || '') : 'Hébergeur à choisir');
     y += 32;
     h.projets.forEach(p => {
-      boite('violet', 12, y, 356, 44, p.adresse, [court(p.nom || '?', 40), court(detail(p), 56)], { idee: idee(p) });
+      boite(arrete(p) ? 'gris' : 'violet', 12, y, 356, 44, p.adresse, [court(p.nom || '?', 40), court(detail(p), 56)], { idee: idee(p) });
       y += 44;
       const debut = y;
       COLONNES.flatMap(c => p._s.filter(n => c[1].includes(D.etat(n).fam))).forEach(n => {
@@ -205,7 +205,7 @@ fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     ligne('Code', p.depot, arrete(p) ? 'non publié, projet arrêté' : idee(p) ? 'pas encore' : 'à compléter');
     ligne('Statut', p.statut, 'à compléter');
   });
-  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Rouge : quota gratuit plein.';
+  document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Gris : arrêté. Rouge : quota gratuit plein.';
 }).catch(() => { document.getElementById('maj').textContent = 'Impossible de lire data.json.'; });
 </script>
 </body>
