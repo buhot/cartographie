@@ -204,6 +204,7 @@ fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     ligne('Appli', p.adresse, /priv/i.test(p.note || '') ? p.note : arrete(p) ? 'aucune, projet arrêté' : idee(p) ? 'pas encore en ligne' : 'à compléter');
     ligne('Code', p.depot, arrete(p) ? 'non publié, projet arrêté' : idee(p) ? 'pas encore' : 'à compléter');
     ligne('Statut', p.statut, 'à compléter');
+    if (p.liens) ligne('Liens', p.liens);
   });
   document.getElementById('maj').textContent = 'Mise à jour : ' + (d.maj || '?').split('-').reverse().join('/') + ' · ' + D.projets.length + ' projets. Contour pointillé : en conception. Rouge : quota gratuit plein.';
 }).catch(() => { document.getElementById('maj').textContent = 'Impossible de lire data.json.'; });

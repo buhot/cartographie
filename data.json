@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-28",
+  "maj": "2026-12-29",
   "services": {
     "GitHub Pages": {
       "famille": "Hébergeurs",
@@ -102,6 +102,18 @@
       "info": "tickets par e-mail",
       "quota": null,
       "url": "https://mail.google.com"
+    },
+    "Box Wiser": {
+      "famille": "Autres",
+      "info": "volets, lumières",
+      "quota": null,
+      "url": ""
+    },
+    "Sans serveur": {
+      "famille": "Hébergeurs",
+      "info": "liaison directe",
+      "quota": null,
+      "url": ""
     }
   },
   "projets": [
@@ -132,7 +144,8 @@
       "base": "",
       "outils": [],
       "adresse": "http://192.168.1.13:8080",
-      "depot": "https://github.com/buhot/Capteur-courant-esp32"
+      "depot": "https://github.com/buhot/Capteur-courant-esp32",
+      "liens": "boîtier ESP32 vers Raspberry Pi (MQTT) ; lu par le Dashboard Maison"
     },
     {
       "nom": "Ampèremètre vintage",
@@ -142,6 +155,31 @@
       "base": "",
       "outils": [],
       "adresse": "http://192.168.1.3",
+      "depot": "",
+      "liens": "lit la pince du Détecteur d'équipement, par le Raspberry Pi (MQTT)"
+    },
+    {
+      "nom": "Dashboard Maison",
+      "statut": "en service",
+      "note": "Wi-Fi maison",
+      "hebergement": "Raspberry Pi",
+      "base": "",
+      "outils": [
+        "Box Wiser"
+      ],
+      "liens": "lit Domotique compteur ; lit et commande la box Wiser",
+      "adresse": "http://192.168.1.13:8090",
+      "depot": ""
+    },
+    {
+      "nom": "Interphone maison-atelier",
+      "statut": "en service : 2 D1 mini reliés en direct par le Wi-Fi",
+      "note": "Wi-Fi maison",
+      "hebergement": "Sans serveur",
+      "base": "",
+      "outils": [],
+      "liens": "aucun, les deux postes se parlent sans serveur",
+      "adresse": "http://192.168.1.163/app",
       "depot": ""
     },
     {
@@ -231,7 +269,8 @@
       "base": "",
       "outils": [],
       "adresse": "http://192.168.1.13:8080/appareils/",
-      "depot": "https://github.com/buhot/Capteur-courant-esp32"
+      "depot": "https://github.com/buhot/Capteur-courant-esp32",
+      "liens": "pince D1 mini vers Raspberry Pi (MQTT) ; alimente l'Ampèremètre vintage"
     },
     {
       "nom": "Lunettes connectées",
