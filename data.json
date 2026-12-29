@@ -109,6 +109,12 @@
       "quota": null,
       "url": ""
     },
+    "Serveur X-Sense": {
+      "famille": "Autres",
+      "info": "détection incendie",
+      "quota": null,
+      "url": ""
+    },
     "Sans serveur": {
       "famille": "Hébergeurs",
       "info": "liaison directe",
@@ -165,9 +171,10 @@
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [
-        "Box Wiser"
+        "Box Wiser",
+        "Serveur X-Sense"
       ],
-      "liens": "lit Domotique compteur ; lit et commande la box Wiser",
+      "liens": "lit Domotique compteur ; lit et commande la box Wiser ; détection incendie : lit les détecteurs de fumée, réactions en préparation (volets, lumières, notifications)",
       "adresse": "http://192.168.1.13:8090",
       "depot": ""
     },
