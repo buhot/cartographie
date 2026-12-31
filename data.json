@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-29",
+  "maj": "2026-12-31",
   "services": {
     "GitHub Pages": {
       "famille": "Hébergeurs",
@@ -61,15 +61,15 @@
     },
     "Claude Haiku": {
       "famille": "IA",
-      "info": "payant, 5 €/mois",
-      "payant": "5 €/mois",
+      "info": "payant, à l'usage",
+      "payant": "environ 0,2 centime par photo LEGO (estimation)",
       "quota": null,
       "url": "https://platform.claude.com"
     },
     "Claude Opus": {
       "famille": "IA",
       "info": "payant, à l'usage",
-      "payant": "5 à 10 centimes par ticket lu (estimation)",
+      "payant": "5 à 10 centimes par ticket lu (estimation) ; Rubriques plafonné à 5 $/mois",
       "quota": null,
       "url": "https://platform.claude.com"
     },
@@ -120,6 +120,24 @@
       "info": "liaison directe",
       "quota": null,
       "url": ""
+    },
+    "Workers AI": {
+      "famille": "IA",
+      "info": "écoute de la voix",
+      "quota": null,
+      "url": "https://dash.cloudflare.com"
+    },
+    "Google Books": {
+      "famille": "Autres",
+      "info": "fiches des livres",
+      "quota": null,
+      "url": "https://books.google.com"
+    },
+    "Open Library": {
+      "famille": "Autres",
+      "info": "fiches des livres",
+      "quota": null,
+      "url": "https://openlibrary.org"
     }
   },
   "projets": [
@@ -166,7 +184,7 @@
     },
     {
       "nom": "Dashboard Maison",
-      "statut": "en service",
+      "statut": "en service : plan de la maison en relief (version 11) ; version 13 prête, à installer",
       "note": "Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
@@ -174,8 +192,18 @@
         "Box Wiser",
         "Serveur X-Sense"
       ],
-      "liens": "lit Domotique compteur ; lit et commande la box Wiser ; détection incendie : lit les détecteurs de fumée, réactions en préparation (volets, lumières, notifications)",
+      "liens": "lit Domotique compteur ; lit et commande la box Wiser ; affiche l'état des détecteurs de fumée ; réactions à la fumée en préparation (volets, lumières, notifications)",
       "adresse": "http://192.168.1.13:8090",
+      "depot": ""
+    },
+    {
+      "nom": "Home Assistant (essai)",
+      "statut": "en conception : plan d'essai écrit, rien d'installé",
+      "note": "essai séparé du Dashboard",
+      "hebergement": "",
+      "base": "",
+      "outils": [],
+      "adresse": "",
       "depot": ""
     },
     {
@@ -206,13 +234,15 @@
       "base": "Supabase",
       "stockage": "Cloudflare R2",
       "outils": [
-        "Claude Haiku"
+        "Claude Opus",
+        "Google Books",
+        "Open Library"
       ],
       "adresse": "https://rubriques.vincent-buhot.workers.dev",
-      "depot": ""
+      "depot": "dépôt privé"
     },
     {
-      "nom": "Inventaire Lego",
+      "nom": "Rubriques Lego (inventaire)",
       "statut": "en cours",
       "hebergement": "Cloudflare",
       "base": "Supabase",
@@ -223,7 +253,7 @@
         "Rebrickable"
       ],
       "adresse": "https://inventaire-lego.vincent-buhot.workers.dev",
-      "depot": ""
+      "depot": "dépôt privé"
     },
     {
       "nom": "Stock foyer",
@@ -240,7 +270,7 @@
     },
     {
       "nom": "Rubriques Manga",
-      "statut": "en conception",
+      "statut": "en conception, maquette à l'essai",
       "note": "collection et revente",
       "hebergement": "Cloudflare",
       "base": "Cloudflare D1",
@@ -250,7 +280,7 @@
     },
     {
       "nom": "Appli petits travaux",
-      "statut": "en conception",
+      "statut": "en conception, prototype à l'essai",
       "note": "demandes et interventions",
       "hebergement": "",
       "base": "",
@@ -285,7 +315,11 @@
       "note": "adresse privée",
       "hebergement": "Cloudflare",
       "base": "",
-      "outils": [],
+      "outils": [
+        "Claude Haiku",
+        "Claude Opus",
+        "Workers AI"
+      ],
       "adresse": "",
       "depot": ""
     }
