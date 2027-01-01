@@ -1,5 +1,5 @@
 {
-  "maj": "2027-01-01",
+  "maj": "2027-01-02",
   "services": {
     "GitHub Pages": {
       "famille": "Hébergeurs",
@@ -143,12 +143,12 @@
   "projets": [
     {
       "nom": "Scène de ménage",
-      "statut": "en cours",
-      "hebergement": "GitHub Pages",
-      "base": "",
+      "statut": "en test : version 0.4 en ligne, jeu à deux téléphones, à essayer sur de vrais téléphones",
+      "hebergement": "Vercel",
+      "base": "Neon",
       "outils": [],
-      "adresse": "https://buhot.github.io/Scene-de-menage/",
-      "depot": "https://github.com/buhot/Scene-de-menage"
+      "adresse": "https://scene-de-menage.vercel.app",
+      "depot": "non publié (le dépôt GitHub Scene-de-menage garde l'ancienne version 0.1)"
     },
     {
       "nom": "Assiette",
