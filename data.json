@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-31",
+  "maj": "2027-01-01",
   "services": {
     "GitHub Pages": {
       "famille": "Hébergeurs",
@@ -311,7 +311,7 @@
     },
     {
       "nom": "Lunettes connectées",
-      "statut": "en cours",
+      "statut": "en test : question à la voix (test_voix v3), par Wi-Fi et sans téléphone ; photo et réponse déjà validées, micro à ajouter. Bluetooth validé",
       "note": "adresse privée",
       "hebergement": "Cloudflare",
       "base": "",
@@ -321,7 +321,8 @@
         "Workers AI"
       ],
       "adresse": "",
-      "depot": ""
+      "depot": "",
+      "liens": "la carte ESP32-S3 envoie la photo et la voix au relais Cloudflare ; Workers AI transcrit la voix, Claude répond, la réponse s'affiche sur l'écran OLED"
     }
   ]
 }
