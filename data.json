@@ -184,15 +184,16 @@
     },
     {
       "nom": "Dashboard Maison",
-      "statut": "en service : plan de la maison en relief (version 11) ; version 13 prête, à installer",
+      "statut": "en service : plan de la maison, chauffage, programmation horaire et option de gestion par l'IA (version 18)",
       "note": "adresse privée · Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [
         "Box Wiser",
-        "Serveur X-Sense"
+        "Serveur X-Sense",
+        "Claude Haiku"
       ],
-      "liens": "lit Domotique compteur ; lit et commande la box Wiser ; affiche l'état des détecteurs de fumée ; réactions à la fumée en préparation (volets, lumières, notifications)",
+      "liens": "lit Domotique compteur ; lit et commande la box Wiser ; gestion par l'IA par l'API de Claude, clé à créer ; affiche l'état des détecteurs de fumée ; réactions à la fumée en préparation (volets, lumières, notifications)",
       "adresse": "",
       "depot": ""
     },
