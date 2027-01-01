@@ -163,29 +163,29 @@
     {
       "nom": "Domotique compteur (maison)",
       "statut": "en service",
-      "note": "Ma conso, Wi-Fi maison",
+      "note": "adresse privée · Ma conso, Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [],
-      "adresse": "http://192.168.1.13:8080",
+      "adresse": "",
       "depot": "https://github.com/buhot/Capteur-courant-esp32",
       "liens": "boîtier ESP32 vers Raspberry Pi (MQTT) ; lu par le Dashboard Maison"
     },
     {
       "nom": "Ampèremètre vintage",
       "statut": "en service : D1 mini et servomoteur, lit la pince « maison » sur le Raspberry Pi (MQTT)",
-      "note": "étalonnage, Wi-Fi maison",
+      "note": "adresse privée · étalonnage, Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [],
-      "adresse": "http://192.168.1.3",
+      "adresse": "",
       "depot": "",
       "liens": "lit la pince du Détecteur d'équipement, par le Raspberry Pi (MQTT)"
     },
     {
       "nom": "Dashboard Maison",
       "statut": "en service : plan de la maison en relief (version 11) ; version 13 prête, à installer",
-      "note": "Wi-Fi maison",
+      "note": "adresse privée · Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [
@@ -193,7 +193,7 @@
         "Serveur X-Sense"
       ],
       "liens": "lit Domotique compteur ; lit et commande la box Wiser ; affiche l'état des détecteurs de fumée ; réactions à la fumée en préparation (volets, lumières, notifications)",
-      "adresse": "http://192.168.1.13:8090",
+      "adresse": "",
       "depot": ""
     },
     {
@@ -209,12 +209,12 @@
     {
       "nom": "Interphone maison-atelier",
       "statut": "en service : 2 D1 mini reliés en direct par le Wi-Fi",
-      "note": "Wi-Fi maison",
+      "note": "adresse privée · Wi-Fi maison",
       "hebergement": "Sans serveur",
       "base": "",
       "outils": [],
       "liens": "aucun, les deux postes se parlent sans serveur",
-      "adresse": "http://192.168.1.163/app",
+      "adresse": "",
       "depot": ""
     },
     {
@@ -301,11 +301,11 @@
     {
       "nom": "Détecteur d'équipement",
       "statut": "en cours : signature des équipements, à tester chez moi",
-      "note": "Wi-Fi maison",
+      "note": "adresse privée · Wi-Fi maison",
       "hebergement": "Raspberry Pi",
       "base": "",
       "outils": [],
-      "adresse": "http://192.168.1.13:8080/appareils/",
+      "adresse": "",
       "depot": "https://github.com/buhot/Capteur-courant-esp32",
       "liens": "pince D1 mini vers Raspberry Pi (MQTT) ; alimente l'Ampèremètre vintage"
     },
