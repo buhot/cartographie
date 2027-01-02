@@ -149,17 +149,17 @@
       "base": "Neon",
       "outils": [],
       "adresse": "",
-      "depot": "non publié (le dépôt GitHub Scene-de-menage garde l'ancienne version 0.1)"
+      "depot": "dépôt privé"
     },
     {
       "nom": "Assiette",
       "statut": "en cours",
-      "note": "page à activer",
+      "note": "adresse privée · page à activer",
       "hebergement": "GitHub Pages",
       "base": "",
       "outils": [],
-      "adresse": "https://buhot.github.io/assiette/",
-      "depot": "https://github.com/buhot/assiette"
+      "adresse": "",
+      "depot": "dépôt privé"
     },
     {
       "nom": "Domotique compteur (maison)",
@@ -169,7 +169,7 @@
       "base": "",
       "outils": [],
       "adresse": "",
-      "depot": "https://github.com/buhot/Capteur-courant-esp32",
+      "depot": "dépôt privé",
       "liens": "boîtier ESP32 vers Raspberry Pi (MQTT) ; lu par le Dashboard Maison"
     },
     {
@@ -227,7 +227,7 @@
       "base": "Cloudflare D1",
       "outils": [],
       "adresse": "",
-      "depot": "https://github.com/buhot/Capteur-courant-esp32"
+      "depot": "dépôt privé"
     },
     {
       "nom": "Rubriques (Bibliothèque BD)",
@@ -240,8 +240,9 @@
         "Google Books",
         "Open Library"
       ],
-      "adresse": "https://rubriques.vincent-buhot.workers.dev",
-      "depot": "dépôt privé"
+      "adresse": "",
+      "depot": "dépôt privé",
+      "note": "adresse privée"
     },
     {
       "nom": "Rubriques Lego (inventaire)",
@@ -254,8 +255,9 @@
         "Brickognize",
         "Rebrickable"
       ],
-      "adresse": "https://inventaire-lego.vincent-buhot.workers.dev",
-      "depot": "dépôt privé"
+      "adresse": "",
+      "depot": "dépôt privé",
+      "note": "adresse privée"
     },
     {
       "nom": "Stock foyer",
@@ -267,8 +269,9 @@
         "Open Food Facts",
         "Gmail"
       ],
-      "adresse": "https://stock-foyer.vercel.app",
-      "depot": "https://github.com/buhot/stock-foyer"
+      "adresse": "",
+      "depot": "dépôt privé",
+      "note": "adresse privée"
     },
     {
       "nom": "Rubriques Manga",
@@ -308,7 +311,7 @@
       "base": "",
       "outils": [],
       "adresse": "",
-      "depot": "https://github.com/buhot/Capteur-courant-esp32",
+      "depot": "dépôt privé",
       "liens": "pince D1 mini vers Raspberry Pi (MQTT) ; alimente l'Ampèremètre vintage"
     },
     {
